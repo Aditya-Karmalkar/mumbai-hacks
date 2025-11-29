@@ -1,9 +1,13 @@
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ArrowUpRight, ArrowDownRight, TrendingUp, Wallet, Target, Activity } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { ArrowUpRight, ArrowDownRight, TrendingUp, Wallet, Target, Activity, Zap, Search, Bot, Sparkles } from 'lucide-react'
 import { LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import DashboardLayout from '@/components/DashboardLayout'
+import { SearchBar } from '@/components/SearchBar'
+import Link from 'next/link'
 
 const portfolioData = [
   { month: 'Jan', value: 85000 },
@@ -32,10 +36,23 @@ export default function Dashboard() {
   return (
     <DashboardLayout>
       <div className="p-4 lg:p-8 space-y-6">
-        {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-600 mt-1">Welcome back! Here's your investment overview.</p>
+        {/* Header with Search */}
+        <div className="space-y-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <p className="text-gray-600 mt-1">Welcome back! Here's your investment overview.</p>
+          </div>
+          
+          {/* Nugen Search Bar */}
+          <div className="relative">
+            <SearchBar placeholder="Search stocks, funds, news, market insights..." className="max-w-2xl" />
+            <div className="flex items-center gap-2 mt-2">
+              <Badge className="bg-white border border-[#E5E7EB] text-[#4B5563] text-xs">
+                <Search className="w-3 h-3 mr-1 text-[#1A73E8]" />
+                Powered by Nugen Search
+              </Badge>
+            </div>
+          </div>
         </div>
 
         {/* Stats Cards */}
@@ -115,6 +132,80 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+
+        {/* AI Advisor Quick Access Widget */}
+        <Link href="/dashboard/ai-advisor">
+          <Card className="bg-gradient-to-br from-[#8B5CF6]/5 to-[#EC4899]/5 border border-[#8B5CF6]/20 hover:shadow-xl transition-all cursor-pointer group">
+            <CardContent className="p-6">
+              <div className="flex items-start justify-between">
+                <div className="flex items-start gap-4 flex-1">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#8B5CF6] to-[#EC4899] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Bot className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <h3 className="text-lg font-semibold text-[#0F172A]">AI Financial Advisor</h3>
+                      <Badge className="bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] text-white border-0">
+                        <Sparkles className="w-3 h-3 mr-1" />
+                        Powered by Neysa
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-[#4B5563] mb-3">
+                      Get personalized investment advice, portfolio recommendations, and financial insights powered by advanced AI
+                    </p>
+                    <Button size="sm" className="bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] text-white hover:opacity-90">
+                      Chat with AI Advisor
+                      <ArrowUpRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Horizonos AI Analytics Widget */}
+        <Link href="/dashboard/horizonos">
+          <Card className="bg-gradient-to-br from-[#1A73E8]/5 to-[#22D3EE]/5 border border-[#1A73E8]/20 hover:shadow-xl transition-all cursor-pointer group">
+            <CardContent className="p-6">
+              <div className="flex items-start justify-between">
+                <div className="flex items-start gap-4 flex-1">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#1A73E8] to-[#06B6D4] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <h3 className="text-lg font-semibold text-[#0F172A]">AI Infrastructure Performance</h3>
+                      <Badge className="bg-[#10B981]/10 text-[#10B981]">Active</Badge>
+                    </div>
+                    <p className="text-sm text-[#4B5563] mb-4">
+                      Your investment insights are powered by Horizonos AI with intelligent model routing
+                    </p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div>
+                        <p className="text-xs text-[#4B5563] mb-1">Requests Today</p>
+                        <p className="text-lg font-bold text-[#0F172A]">2,456</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-[#4B5563] mb-1">Avg Latency</p>
+                        <p className="text-lg font-bold text-[#10B981]">45ms</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-[#4B5563] mb-1">Success Rate</p>
+                        <p className="text-lg font-bold text-[#10B981]">99.8%</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-[#4B5563] mb-1">Cost Saved</p>
+                        <p className="text-lg font-bold text-[#1A73E8]">₹1,250</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-[#1A73E8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { Home, PieChart, Target, TrendingUp, Settings, MessageSquare, Menu, X, LogOut, User } from 'lucide-react'
+import { Home, PieChart, Target, TrendingUp, Settings, MessageSquare, Menu, X, LogOut, User, Zap, Search, Bot } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import Link from 'next/link'
@@ -26,6 +26,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     { icon: PieChart, label: 'Portfolio', href: '/dashboard/portfolio' },
     { icon: Target, label: 'Goals', href: '/dashboard/goals' },
     { icon: TrendingUp, label: 'Market', href: '/dashboard/market' },
+    { icon: Search, label: 'Search', href: '/dashboard/search' },
+    { icon: Bot, label: 'AI Advisor', href: '/dashboard/ai-advisor' },
+    { icon: Zap, label: 'Horizonos AI', href: '/dashboard/horizonos' },
     { icon: Settings, label: 'Settings', href: '/dashboard/settings' },
   ]
 
@@ -36,12 +39,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="flex flex-col flex-1 min-h-0">
           {/* Logo */}
           <div className="flex items-center h-16 px-6 border-b border-border">
-            <div className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <div className="w-8 h-8 bg-gradient-to-br from-[#1A73E8] to-[#06B6D4] rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-lg">W</span>
               </div>
               <span className="text-xl font-bold">WealthBuddy</span>
-            </div>
+            </Link>
           </div>
 
           {/* Navigation */}
@@ -92,12 +95,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
       {/* Mobile Header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-border z-40 flex items-center justify-between px-4">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <div className="w-8 h-8 bg-gradient-to-br from-[#1A73E8] to-[#06B6D4] rounded-lg flex items-center justify-center">
             <span className="text-white font-bold text-lg">W</span>
           </div>
-          <span className="text-xl font-bold">WealthWise</span>
-        </div>
+          <span className="text-xl font-bold">WealthBuddy</span>
+        </Link>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="p-2"
